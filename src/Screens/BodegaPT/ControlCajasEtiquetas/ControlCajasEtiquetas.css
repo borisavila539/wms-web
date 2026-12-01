@@ -1,0 +1,55 @@
+/* ============================================================
+   Control Cajas Etiquetado
+   Complementa TemplateGenericoScreen. Prefijo ce- para no chocar.
+   ============================================================ */
+
+.ce-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+.ce-filtros input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  min-width: 140px;
+}
+.ce-descargar { margin-left: auto; }
+.gen-btn-submit:disabled,
+.gen-btn-outline:disabled,
+.gen-btn-limpiar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ce-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.ce-alerta button { border: none; background: transparent; cursor: pointer; color: inherit; padding: 2px; }
+
+/* Tabla */
+.ce-sub { display: block; font-size: 11px; color: #94a3b8; white-space: nowrap; }
+.ce-fuerte { font-weight: 600; color: #0f172a; white-space: nowrap; }
+.ce-nowrap { white-space: nowrap; }
+.ce-tiempo { font-variant-numeric: tabular-nums; font-weight: 600; color: #0f172a; }
+.ce-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+}

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import { Trash2, UserX } from 'lucide-react'
-import { RecepcionFacturasCDApi } from '../../api/RecepcionFacturasCDApi'
-import { CuentaExcluidaRecepcionCD, RespuestaSP } from '../../interfaces/RecepcionFacturasCD/RecepcionFacturasCDInterface'
-import { IcoPlus, IcoX, Spinner } from '../../Components/icons'
+import { RecepcionFacturasCDApi } from '../../../api/RecepcionFacturasCDApi'
+import { CuentaExcluidaRecepcionCD, RespuestaSP } from '../../../interfaces/BodegaPT/RecepcionFacturasCD/RecepcionFacturasCDInterface'
+import { IcoPlus, IcoX, Spinner } from '../../../Components/icons'
 
 export interface SugerenciaCuenta {
     cuenta: string

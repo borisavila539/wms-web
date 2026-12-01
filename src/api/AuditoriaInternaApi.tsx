@@ -11,7 +11,7 @@ import {
     DashboardDia,
     DashboardPendiente,
     DashboardResumen,
-} from '../interfaces/AuditoriaInterna/AuditoriaInternaInterface'
+} from '../interfaces/BodegaPT/AuditoriaInterna/AuditoriaInternaInterface'
 
 const api = axios.create({
     baseURL: AuditoriaInternaUrl

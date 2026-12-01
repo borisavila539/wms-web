@@ -1,32 +1,109 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import RecepcionUbicacionCajas from '../Screens/RecepcionUbicaiconCajas/RecepcionUbicacionCajas';
-import DeclaracionEnvio from '../Screens/DeclaracionEnvio/DeclaracionEnvio';
-import ControlCajasEtiquetas from '../Screens/ControlCajasEtiquetas/ControlCajasEtiquetas';
+import { Boxes, ChevronDown, LucideIcon, Menu, Package, Scale, Tags, Truck, Warehouse, X } from 'lucide-react';
+import RecepcionUbicacionCajas from '../Screens/BodegaPT/RecepcionUbicaiconCajas/RecepcionUbicacionCajas';
+import DeclaracionEnvio from '../Screens/Despachos/DeclaracionEnvio/DeclaracionEnvio';
+import ControlCajasEtiquetas from '../Screens/BodegaPT/ControlCajasEtiquetas/ControlCajasEtiquetas';
 import GeneracionCodigosPreciosScreen from '../Screens/GeneracionPreciosCodigos/GeneracionCodigosPreciosScreen';
 import ConfiguracionPrecioCodigosScreen from '../Screens/GeneracionPreciosCodigos/ConfiguracionPrecioCodigosScreen';
 import ImpresionEtiquetaPreciosScreen from '../Screens/GeneracionPreciosCodigos/ImpresionEtiquetaPreciosScreen';
 import ClientesGeneracionPreciosScreen from '../Screens/GeneracionPreciosCodigos/ClientesGeneracionPreciosScreen';
-import TrackingPedidosScreen from '../Screens/TrackingPedidos/TrackingPedidosScreen';
-import ReceptionTela from '../Screens/ReceptionTela/ReceptionTela';
-import { ConsultaRollosPorAlmacen } from '../Screens/ConsultaRollosPorAlmacen/ConsultaRollosPorAlmacen';
+import TrackingPedidosScreen from '../Screens/Despachos/TrackingPedidos/TrackingPedidosScreen';
+import ReceptionTela from '../Screens/Inventario/ReceptionTela/ReceptionTela';
+import { ConsultaRollosPorAlmacen } from '../Screens/Inventario/ConsultaRollosPorAlmacen/ConsultaRollosPorAlmacen';
 
 // TypeScript may not have type declarations for CSS imports in this project setup.
 // Ignore the missing module error for this side-effect import.
 // @ts-ignore
-import '../Navigation/Navigation.css';
-import { DespachoImport } from '../Screens/GenerarDespachoPorPantilla/DespachoImport';
-import ConsultaDespacho from '../Screens/ConsultarDespacho/ConsultaDespacho';
-import RecepcionFacturasCDScreen from '../Screens/RecepcionFacturasCD/RecepcionFacturasCDScreen';
-import AuditoriaInternaDashboardScreen from '../Screens/AuditoriaInterna/AuditoriaInternaDashboardScreen';
+import './Navigation.css';
+import { DespachoImport } from '../Screens/Despachos/GenerarDespachoPorPantilla/DespachoImport';
+import ConsultaDespacho from '../Screens/Despachos/ConsultarDespacho/ConsultaDespacho';
+import RecepcionFacturasCDScreen from '../Screens/BodegaPT/RecepcionFacturasCD/RecepcionFacturasCDScreen';
+import AuditoriaInternaDashboardScreen from '../Screens/BodegaPT/AuditoriaInterna/AuditoriaInternaDashboardScreen';
 import ComparativoMBAXScreen from '../Screens/MB/ComparativoMBAXScreen';
 import LiberarCajasMBScreen from '../Screens/MB/LiberarCajasMBScreen';
 
+// Menú lateral agrupado por módulo (mismas rutas de siempre). Cada sección se puede colapsar.
+// El ícono identifica al módulo; las páginas de adentro van solo con texto.
+interface ItemMenu { to: string, label: string }
+interface SeccionMenu { titulo: string, icon: LucideIcon, items: ItemMenu[] }
+
+const MENU: SeccionMenu[] = [
+    {
+        titulo: 'Inventario',
+        icon: Package,
+        items: [
+            { to: 'ConsultaRollosPorAlmacen', label: 'Consulta rollos por almacén' },
+            { to: 'ReceptionTela', label: 'Recepción de telas' },
+        ],
+    },
+    {
+        titulo: 'Bodega PT',
+        icon: Boxes,
+        items: [
+            { to: 'RecepcionUbicacionCajas', label: 'Recepción ubicación cajas' },
+            { to: 'ControlCajasEtiquetado', label: 'Control cajas etiquetado' },
+            { to: 'AuditoriaInterna', label: 'Auditoría interna de cajas' },
+            { to: 'RecepcionFacturasCD', label: 'Recepción facturas en CD' },
+        ],
+    },
+    {
+        titulo: 'Despachos',
+        icon: Truck,
+        items: [
+            { to: 'DespachoImport', label: 'Generación de despacho contratista' },
+            { to: 'ConsultaDespacho', label: 'Consulta despacho de contratista' },
+            { to: 'DeclaracionEnvio', label: 'Declaración de envío' },
+            { to: 'TrackingPedidos', label: 'Tracking de pedidos' },
+        ],
+    },
+    {
+        titulo: 'Generación de precios',
+        icon: Tags,
+        items: [
+            { to: 'EtiquetaPrecio', label: 'Impresión etiquetas precio' },
+            { to: 'GeneracionCodigoPrecio', label: 'Plantilla creación artículo' },
+            { to: 'ConfiguracionPrecioCodigos', label: 'Configuración precios códigos' },
+            { to: 'ClientesgeneracionPrecio', label: 'Clientes generación precio' },
+        ],
+    },
+    {
+        titulo: 'Mott & Bow',
+        icon: Scale,
+        items: [
+            { to: 'ComparativoMBAX', label: 'Comparativo MB vs AX' },
+            { to: 'LiberarCajasMB', label: 'Liberar cajas despacho MB' },
+        ],
+    },
+];
+
 export const Navigation = () => {
     const [isSidebarOpen, setSidebarOpen] = useState(false);
-    const [isSubMenuOpen, setSubMenuOpen] = useState(false);
     const location = useLocation();
+    const esActivo = (to: string) => location.pathname === `/Menu/${to}`;
+    const seccionDe = (pathname: string) => MENU.find(s => s.items.some(i => pathname === `/Menu/${i.to}`))?.titulo;
+
+    // Secciones abiertas: se recuerdan en este navegador; si no hay nada guardado,
+    // arranca abierta solo la sección de la pantalla actual.
+    const [abiertas, setAbiertas] = useState<Record<string, boolean>>(() => {
+        try {
+            const guardado = localStorage.getItem('wms-menu-secciones')
+            if (guardado) return JSON.parse(guardado)
+        } catch { /* sin almacenamiento disponible */ }
+        const actual = seccionDe(window.location.pathname)
+        return actual ? { [actual]: true } : {}
+    });
+    const toggleSeccion = (titulo: string) => setAbiertas(a => {
+        const nuevo = { ...a, [titulo]: !a[titulo] }
+        try { localStorage.setItem('wms-menu-secciones', JSON.stringify(nuevo)) } catch { /* ignorar */ }
+        return nuevo
+    });
+    // La sección de la pantalla actual siempre queda abierta (p. ej. al entrar por un enlace directo)
+    useEffect(() => {
+        const actual = seccionDe(location.pathname)
+        if (actual) setAbiertas(a => (a[actual] ? a : { ...a, [actual]: true }))
+    }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const toggleSidebar = () => {
         if (isSidebarOpen) {
@@ -46,179 +123,56 @@ export const Navigation = () => {
         }
     };
 
-    const toggleSubMenu = () => {
-        setSubMenuOpen(!isSubMenuOpen);
-    };
-
     return (
         <div className="dashboard-container">
-            <div className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
-                <h3>WMS</h3>
-                <ul>
-                    <li>
-                        <Link
-                            to="ConsultaRollosPorAlmacen"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/ConsultaRollosPorAlmacen' ? 'active' : ''}
-                        >
-                            Consulta Rollos Por Almacen
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="RecepcionUbicacionCajas"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/RecepcionUbicacionCajas' ? 'active' : ''}
-                        >
-                            Recepcion ubicacion cajas
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="DeclaracionEnvio"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/DeclaracionEnvio' ? 'active' : ''}
-                        >
-                            Declaracion Envio
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="ControlCajasEtiquetado"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/ControlCajasEtiquetado' ? 'active' : ''}
-                        >
-                            Control Cajas Etiquetado
-                        </Link>
-                    </li>
+            <nav className={`sidebar ${isSidebarOpen ? 'open' : ''}`} aria-label="Menú principal">
+                <div className="sidebar-marca">
+                    <span className="sidebar-marca__icono"><Warehouse size={20} /></span>
+                    <div>
+                        <span className="sidebar-marca__titulo">WMS</span>
+                        <span className="sidebar-marca__sub">Intermoda</span>
+                    </div>
+                    <button type="button" className="sidebar-cerrar" onClick={toggleSidebar} aria-label="Cerrar menú">
+                        <X size={18} />
+                    </button>
+                </div>
 
-                    {/* Submenú */}
-                    <li onClick={toggleSubMenu} className="submenu-toggle">
-                        <span>Generacion Precios y Codigos</span>
-                        <span className={`arrow ${isSubMenuOpen ? 'open' : ''}`}>&#9662;</span>
-                    </li>
-                    {isSubMenuOpen && (
-                        <ul className="submenu">
-                            <li>
-                                <Link
-                                    to="EtiquetaPrecio"
-                                    onClick={toggleSidebar}
-                                    className={location.pathname === '/Menu/EtiquetaPrecio' ? 'active' : ''}
-                                >
-                                    Impresion Etiquetas Precio
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    to="GeneracionCodigoPrecio"
-                                    onClick={toggleSidebar}
-                                    className={location.pathname === '/Menu/GeneracionCodigoPrecio' ? 'active' : ''}
-                                >
-                                    Plantilla Creacion Articulo
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    to="ConfiguracionPrecioCodigos"
-                                    onClick={toggleSidebar}
-                                    className={location.pathname === '/Menu/ConfiguracionPrecioCodigos' ? 'active' : ''}
-                                >
-                                    Configuracion Precios Codigos
-                                </Link>
-                            </li>
-                            <li>
-                                <Link
-                                    to="ClientesgeneracionPrecio"
-                                    onClick={toggleSidebar}
-                                    className={location.pathname === '/Menu/ClientesgeneracionPrecio' ? 'active' : ''}
-                                >
-                                    Clientes Generacion Precio
-                                </Link>
-                            </li>
-                        </ul>
-                    )}
-
-                    <li>
-                        <Link
-                            to="TrackingPedidos"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/TrackingPedidos' ? 'active' : ''}
-                        >
-                            Tracking Pedidos
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="ReceptionTela"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/ReceptionTela' ? 'active' : ''}
-                        >
-                            Recepción de Telas
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="DespachoImport"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/DespachoImpot' ? 'active' : ''}
-                        >
-                            Generacion de Despachos PT
-                        </Link>
-                    </li>
-                                        <li>
-                        <Link
-                            to="ConsultaDespacho"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/ConsultaDespacho' ? 'active' : ''}
-                        >
-                            Consultar Despacho PT
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="RecepcionFacturasCD"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/RecepcionFacturasCD' ? 'active' : ''}
-                        >
-                            Recepción Facturas en CD
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="AuditoriaInterna"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/AuditoriaInterna' ? 'active' : ''}
-                        >
-                            Auditoría Interna de Cajas
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="ComparativoMBAX"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/ComparativoMBAX' ? 'active' : ''}
-                        >
-                            Comparativo MB vs AX
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            to="LiberarCajasMB"
-                            onClick={toggleSidebar}
-                            className={location.pathname === '/Menu/LiberarCajasMB' ? 'active' : ''}
-                        >
-                            Liberar Cajas Despacho MB
-                        </Link>
-                    </li>
-                </ul>
-            </div>
+                <div className="sidebar-secciones">
+                    {MENU.map(seccion => {
+                        const abierta = !!abiertas[seccion.titulo]
+                        const tieneActiva = seccion.items.some(i => esActivo(i.to))
+                        return (
+                            <div className="sidebar-seccion" key={seccion.titulo}>
+                                <button type="button" onClick={() => toggleSeccion(seccion.titulo)} aria-expanded={abierta}
+                                    className={`sidebar-seccion__titulo ${tieneActiva ? 'sidebar-seccion__titulo--activa' : ''}`}>
+                                    <seccion.icon size={18} className="sidebar-seccion__icono" />
+                                    <span className="sidebar-seccion__texto">{seccion.titulo}</span>
+                                    <ChevronDown size={15} className={`arrow ${abierta ? 'open' : ''}`} />
+                                </button>
+                                {abierta && (
+                                    <div className="sidebar-paginas">
+                                        {seccion.items.map(item => (
+                                            <Link key={item.to} to={item.to} onClick={toggleSidebar}
+                                                className={`sidebar-item ${esActivo(item.to) ? 'active' : ''}`}>
+                                                <span className="sidebar-item__texto">{item.label}</span>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    })}
+                </div>
+            </nav>
+            {/* Fondo oscuro detrás del menú en pantallas angostas; clic para cerrar */}
+            {isSidebarOpen && <div className="sidebar-fondo" onClick={toggleSidebar} />}
 
             <div className={`main-content ${isSidebarOpen ? '' : 'shrink'}`}>
-                <div className="hamburger" onClick={toggleSidebar}>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                </div>
+                {!isSidebarOpen && (
+                    <button type="button" className="hamburger" onClick={toggleSidebar} aria-label="Abrir menú">
+                        <Menu size={20} />
+                    </button>
+                )}
                 <Routes>
                     <Route path="Menu" element={<ConsultaRollosPorAlmacen />} />
                     <Route path="" element={<RecepcionUbicacionCajas />} />

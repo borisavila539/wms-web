@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { DespachoResponse } from '../../interfaces/GeneracionDespachoPorPantilla/DespachoImoportInterface';
-import { WMSDespachoPTApi } from '../../api/WMSDespachoPTApi';
+import { DespachoResponse } from '../../../interfaces/Despachos/GeneracionDespachoPorPantilla/DespachoImoportInterface';
+import { WMSDespachoPTApi } from '../../../api/WMSDespachoPTApi';
 
 // @ts-ignore
 import './ConsultaDespacho.css';
@@ -181,7 +181,7 @@ const ConsultaDespacho: React.FC = () => {
     <div className="consulta-container">
       {/* HEADER PRINCIPAL */}
       <div className="despacho-header">
-        <h1>Reporte y Consulta de Despacho</h1>
+        <h1>Consulta despacho de contratista</h1>
         <p>Consolidado general de unidades de 1ra calidad e irregulares filtrado por OP Padre, Artículo, Color y Talla.</p>
       </div>
 

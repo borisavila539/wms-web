@@ -1,0 +1,107 @@
+/* ============================================================
+   Inventario de Rollos (Consulta rollos por almacén)
+   Adapta la tabla original (inv-*) al template (gen-*). Prefijo ri-.
+   ============================================================ */
+
+/* ===================== BARRA DE BÚSQUEDA ===================== */
+.ri-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+.ri-input-almacen {
+  height: 36px;
+  width: 120px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+}
+.ri-resumen {
+  align-self: center;
+  font-size: 13px;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.ri-resumen strong { color: #0f172a; }
+.ri-acciones {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: center;
+}
+.gen-btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ===================== MENSAJES ===================== */
+.ri-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.ri-alerta button { border: none; background: transparent; cursor: pointer; color: inherit; padding: 2px; }
+
+/* ===================== TABLA (contenedor con scroll propio) ===================== */
+/* inv-root tenía height:100vh y fondo gris: aquí es una tarjeta del template con scroll interno
+   (necesario para la cabecera fija, los totales fijos y la carga al hacer scroll). */
+.inv-root.ri-tabla {
+  --inv-header-row: #f8fafc;
+  --inv-border: #e2e8f0;
+  --inv-border-soft: #f1f5f9;
+  --inv-text: #334155;
+  --inv-muted: #64748b;
+  --inv-primary: #4f46e5;
+  --inv-primary-soft: #eef2ff;
+
+  display: block;
+  height: auto;
+  max-height: calc(100vh - 290px);
+  min-height: 320px;
+  overflow: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+}
+.ri-tabla .inv-thead-labels th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 12px;
+}
+.ri-tabla .inv-thead-filters th { background: #ffffff; }
+.ri-tabla .inv-filter-input {
+  height: 30px;
+  border-radius: 6px;
+}
+.ri-tabla .inv-table tbody td {
+  padding: 9px 12px;
+  color: #334155;
+}
+.ri-tabla .inv-table tbody tr:nth-child(even) { background: #ffffff; }
+.ri-tabla .inv-table tbody tr:hover { background: #f8fafc; }
+.ri-tabla .inv-tfoot td {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.ri-tabla .inv-tfoot-label {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.ri-tabla .inv-empty { min-height: 300px; }

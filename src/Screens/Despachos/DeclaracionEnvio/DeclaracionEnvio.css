@@ -1,0 +1,90 @@
+/* ============================================================
+   Declaración de Envío
+   Complementa TemplateGenericoScreen. Prefijo de- para no chocar.
+   ============================================================ */
+
+:root {
+  --de-texto: #0f172a;
+  --de-texto-2: #475569;
+  --de-texto-3: #94a3b8;
+  --de-borde: #e2e8f0;
+}
+
+/* ===================== FILTROS ===================== */
+.de-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.de-filtros-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.de-filtros input,
+.de-filtros select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--de-borde);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--de-texto);
+  font-family: inherit;
+  min-width: 140px;
+}
+
+.de-filtro-ubicacion input { min-width: 240px; }
+
+.de-btn-icono { padding-left: 10px; padding-right: 10px; }
+
+.de-nota {
+  margin: 0;
+  font-size: 12px;
+  color: var(--de-texto-2);
+}
+
+.gen-btn-submit:disabled,
+.gen-btn-outline:disabled,
+.gen-btn-limpiar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ===================== MENSAJES ===================== */
+.de-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.de-alerta--error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.de-alerta--info { background: #f1f5f9; color: var(--de-texto-2); border: 1px solid var(--de-borde); }
+.de-alerta button { border: none; background: transparent; cursor: pointer; color: inherit; padding: 2px; }
+
+/* ===================== KPIs ===================== */
+.de-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.de-kpi {
+  background: #ffffff;
+  border: 1px solid var(--de-borde);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.de-kpi__label { font-size: 11px; font-weight: 700; color: var(--de-texto-2); text-transform: uppercase; }
+.de-kpi__valor { font-size: 24px; font-weight: 700; color: var(--de-texto); font-variant-numeric: tabular-nums; }
+.de-kpi__nota { font-size: 12px; color: var(--de-texto-3); }
+
+/* ===================== TABLA ===================== */
+.de-sub { display: block; font-size: 11px; color: var(--de-texto-3); }
+.de-direccion { min-width: 240px; max-width: 360px; white-space: normal; }
+.de-nowrap { white-space: nowrap; }

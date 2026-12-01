@@ -1,6 +1,6 @@
 import React, { useState, ChangeEvent } from 'react';
-import { DespachoResponse } from '../../interfaces/GeneracionDespachoPorPantilla/DespachoImoportInterface';
-import { WMSDespachoPTApi } from '../../api/WMSDespachoPTApi';
+import { DespachoResponse } from '../../../interfaces/Despachos/GeneracionDespachoPorPantilla/DespachoImoportInterface';
+import { WMSDespachoPTApi } from '../../../api/WMSDespachoPTApi';
 // @ts-ignore
 import './DespachoImport.css';
 
@@ -53,7 +53,7 @@ export const DespachoImport: React.FC = () => {
   return (
     <div className="despacho-container">
       <div className="despacho-header">
-        <h1>Importación de Despacho</h1>
+        <h1>Generación de despacho contratista</h1>
         <p>Genera el despacho en sistema WMS para poder procesar la liquidación automatica.</p>
       </div>
 

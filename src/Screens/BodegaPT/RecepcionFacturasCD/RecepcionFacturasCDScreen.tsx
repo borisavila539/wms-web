@@ -1,14 +1,14 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react'
 import * as XLSX from 'xlsx'
 import { Ban, PackageCheck, UserX } from 'lucide-react'
-import { RecepcionFacturasCDApi } from '../../api/RecepcionFacturasCDApi'
-import { CuentaExcluidaRecepcionCD, FacturaRecepcionCD, RespuestaSP } from '../../interfaces/RecepcionFacturasCD/RecepcionFacturasCDInterface'
-import { HeaderGenerico, FiltrosGenericos, FiltroCampoTexto, TablaGenerica, ColumnConfig } from '../../Components'
-import { IcoDownload, IcoX, Spinner } from '../../Components/icons'
-import { WMSContext } from '../../Context/WMSContext'
+import { RecepcionFacturasCDApi } from '../../../api/RecepcionFacturasCDApi'
+import { CuentaExcluidaRecepcionCD, FacturaRecepcionCD, RespuestaSP } from '../../../interfaces/BodegaPT/RecepcionFacturasCD/RecepcionFacturasCDInterface'
+import { HeaderGenerico, FiltrosGenericos, FiltroCampoTexto, TablaGenerica, ColumnConfig } from '../../../Components'
+import { IcoDownload, IcoX, Spinner } from '../../../Components/icons'
+import { WMSContext } from '../../../Context/WMSContext'
 import { CuentasExcluidasModal, SugerenciaCuenta } from './CuentasExcluidasModal'
 // @ts-ignore
-import '../../Styles/TemplateGenericoScreen.css'
+import '../../../Styles/TemplateGenericoScreen.css'
 // @ts-ignore
 import './RecepcionFacturasCD.css'
 

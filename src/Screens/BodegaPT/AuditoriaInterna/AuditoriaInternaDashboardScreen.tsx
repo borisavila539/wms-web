@@ -1,21 +1,21 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
-import { WMSContext } from '../../Context/WMSContext'
+import { WMSContext } from '../../../Context/WMSContext'
 import { ClipboardCheck, RefreshCw } from 'lucide-react'
-import { AuditoriaInternaApi } from '../../api/AuditoriaInternaApi'
+import { AuditoriaInternaApi } from '../../../api/AuditoriaInternaApi'
 import {
     DashboardCaja,
     DashboardContratista,
     DashboardDia,
     DashboardPendiente,
     DashboardResumen,
-} from '../../interfaces/AuditoriaInterna/AuditoriaInternaInterface'
-import { HeaderGenerico, TablaGenerica, ColumnConfig } from '../../Components'
-import { IcoDownload, IcoX, Spinner } from '../../Components/icons'
+} from '../../../interfaces/BodegaPT/AuditoriaInterna/AuditoriaInternaInterface'
+import { HeaderGenerico, TablaGenerica, ColumnConfig } from '../../../Components'
+import { IcoDownload, IcoX, Spinner } from '../../../Components/icons'
 import { GraficaCajasPorDia } from './GraficaCajasPorDia'
 import { DetalleCajaModal, etiquetaResultado, formatearFechaHora } from './DetalleCajaModal'
 // @ts-ignore
-import '../../Styles/TemplateGenericoScreen.css'
+import '../../../Styles/TemplateGenericoScreen.css'
 // @ts-ignore
 import './AuditoriaInterna.css'
 

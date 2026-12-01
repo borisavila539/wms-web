@@ -33,6 +33,7 @@ export interface RecepcionUbicacionFiltro {
     talla: string,
     color: string,
     ubicacion: string,
+    caja: string,
     page: number,
     size: number,
     tipo:string

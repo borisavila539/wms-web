@@ -1,0 +1,169 @@
+/* ============================================================
+   Recepción Ubicación Cajas
+   Complementa TemplateGenericoScreen. Prefijo ru- para no chocar.
+   ============================================================ */
+
+:root {
+  --ru-texto: #0f172a;
+  --ru-texto-2: #475569;
+  --ru-texto-3: #94a3b8;
+  --ru-borde: #e2e8f0;
+}
+
+/* ===================== TIPO (DENIM / TP / MB) ===================== */
+.ru-tipo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.ru-segmentado {
+  display: inline-flex;
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.ru-segmentado button {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ru-texto-2);
+  cursor: pointer;
+}
+.ru-segmentado .ru-segmentado--activo {
+  background: #ffffff;
+  color: var(--ru-texto);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.ru-nota { font-size: 12px; color: var(--ru-texto-2); }
+
+/* ===================== FILTROS ===================== */
+.ru-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+.ru-filtros input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--ru-borde);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ru-texto);
+  font-family: inherit;
+  min-width: 130px;
+}
+.ru-acciones {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: flex-end;
+}
+.ru-acciones a.gen-btn-outline { text-decoration: none; }
+.ru-btn-icono { padding-left: 10px; padding-right: 10px; }
+
+.gen-btn-outline:disabled,
+.gen-btn-limpiar:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ===================== MENSAJES ===================== */
+.ru-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.ru-alerta button { border: none; background: transparent; cursor: pointer; color: inherit; padding: 2px; }
+
+/* ===================== KPIs (TP) ===================== */
+.ru-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.ru-kpi {
+  background: #ffffff;
+  border: 1px solid var(--ru-borde);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ru-kpi__label { font-size: 11px; font-weight: 700; color: var(--ru-texto-2); text-transform: uppercase; }
+.ru-kpi__valor { font-size: 24px; font-weight: 700; color: var(--ru-texto); font-variant-numeric: tabular-nums; }
+.ru-kpi__nota { font-size: 12px; color: var(--ru-texto-3); }
+.ru-kpi__nota strong { color: var(--ru-texto-2); }
+
+/* Tarjeta "Tallas": abre/cierra el detalle */
+.ru-kpi--boton { cursor: pointer; text-align: left; font-family: inherit; }
+.ru-kpi--boton:hover:not(:disabled) { border-color: #c7d2fe; }
+.ru-kpi--boton:disabled { cursor: default; }
+.ru-kpi--activo { border-color: #4f46e5; box-shadow: 0 0 0 1px #4f46e5 inset; }
+
+/* ===================== DETALLE POR TALLA ===================== */
+.ru-tallas-panel {
+  background: #ffffff;
+  border: 1px solid var(--ru-borde);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.ru-tallas-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ru-texto);
+  margin-bottom: 10px;
+}
+/* Varias columnas de filas talla | barra | unidades | cajas */
+.ru-tallas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  column-gap: 28px;
+  row-gap: 6px;
+}
+.ru-talla-fila {
+  display: grid;
+  grid-template-columns: 64px 1fr 84px 60px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ru-talla-nombre {
+  font-weight: 700;
+  color: var(--ru-texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ru-talla-barra {
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ru-talla-barra span { display: block; height: 100%; background: #6366f1; border-radius: 999px; }
+.ru-talla-valor { text-align: right; color: var(--ru-texto); font-weight: 600; }
+.ru-talla-cajas { text-align: right; color: var(--ru-texto-3); }
+.ru-talla-valor small, .ru-talla-cajas small { font-weight: 400; color: var(--ru-texto-3); }
+
+/* ===================== TABLA ===================== */
+.ru-sub { display: block; font-size: 11px; color: var(--ru-texto-3); }
+.ru-ubicacion { font-weight: 600; color: var(--ru-texto); white-space: nowrap; }
+.ru-nowrap { white-space: nowrap; }

@@ -15,7 +15,7 @@ interface TablaGenericaProps<T> {
   keyExtractor: (item: T, index: number) => string | number;
   paginaActual: number;
   totalPaginas: number;
-  totalRegistros: number;
+  totalRegistros?: number;   // opcional: si la consulta no devuelve el total, no se muestra el resumen
   onPaginaChange: (nuevaPagina: number) => void;
   onEditItem?: (item: T, index: number) => void;
   emptyMessage?: string;
@@ -104,10 +104,12 @@ export function TablaGenerica<T>({
       {/* Paginación */}
       <footer className="gen-footer">
         <div className="gen-footer-resumen">
-          <div className="gen-resumen-item">
-            <span className="gen-resumen-label">Total Registros</span>
-            <span className="gen-resumen-valor">{totalRegistros}</span>
-          </div>
+          {totalRegistros !== undefined && (
+            <div className="gen-resumen-item">
+              <span className="gen-resumen-label">Total Registros</span>
+              <span className="gen-resumen-valor">{totalRegistros}</span>
+            </div>
+          )}
         </div>
 
         <div className="gen-footer-paginacion">

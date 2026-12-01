@@ -7,7 +7,7 @@ import {
     FacturaRecepcionCD,
     ResultadoCuentaExcluidaRecepcionCD,
     RespuestaSP,
-} from '../interfaces/RecepcionFacturasCD/RecepcionFacturasCDInterface'
+} from '../interfaces/BodegaPT/RecepcionFacturasCD/RecepcionFacturasCDInterface'
 
 const api = axios.create({
     baseURL: RecepcionFacturasCDUrl

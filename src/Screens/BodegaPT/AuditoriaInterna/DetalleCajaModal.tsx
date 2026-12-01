@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { RotateCcw, Eraser, Trash2 } from 'lucide-react'
-import { AuditoriaInternaApi } from '../../api/AuditoriaInternaApi'
-import { AuditoriaCajaDetalle, AuditoriaEscaneo, AuditoriaFaltante, AuditoriaHistorial } from '../../interfaces/AuditoriaInterna/AuditoriaInternaInterface'
-import { IcoX, Spinner } from '../../Components/icons'
+import { AuditoriaInternaApi } from '../../../api/AuditoriaInternaApi'
+import { AuditoriaCajaDetalle, AuditoriaEscaneo, AuditoriaFaltante, AuditoriaHistorial } from '../../../interfaces/BodegaPT/AuditoriaInterna/AuditoriaInternaInterface'
+import { IcoX, Spinner } from '../../../Components/icons'
 
 interface Props {
     auditoriaId: number

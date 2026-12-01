@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { DashboardDia } from '../../interfaces/AuditoriaInterna/AuditoriaInternaInterface'
+import { DashboardDia } from '../../../interfaces/BodegaPT/AuditoriaInterna/AuditoriaInternaInterface'
 
 interface Props {
     datos: DashboardDia[]

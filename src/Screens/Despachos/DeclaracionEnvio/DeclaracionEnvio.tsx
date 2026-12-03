@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import * as XLSX from 'xlsx'
+import { saveAs } from 'file-saver'
 import { FileSpreadsheet, RefreshCw, Truck } from 'lucide-react'
 import { WmSApi } from '../../../api/WMSapi'
 import { DeclaracionEnvioFiltro, DeclaracionEnvioninterface } from '../../../interfaces/Despachos/DeclaracionEnvio/DeclaracionEnvioInterface'
 import { HeaderGenerico, TablaGenerica, ColumnConfig } from '../../../Components'
-import { IcoX, Spinner } from '../../../Components/icons'
+import { IcoDownload, IcoX, Spinner } from '../../../Components/icons'
 // @ts-ignore
 import '../../../Styles/TemplateGenericoScreen.css'
 // @ts-ignore
@@ -54,6 +56,7 @@ const DeclaracionEnvio = () => {
     const [cargando, setCargando] = useState(false)
     const [consultado, setConsultado] = useState(false)
     const [descargando, setDescargando] = useState(false)
+    const [exportando, setExportando] = useState(false)
     const [mensaje, setMensaje] = useState<{ tipo: 'error' | 'info', texto: string } | null>(null)
     const [ubicacionesDia, setUbicacionesDia] = useState<UbicacionDia[]>([])
     const [errorUbicaciones, setErrorUbicaciones] = useState(false)
@@ -140,6 +143,43 @@ const DeclaracionEnvio = () => {
             })
         }
         setDescargando(false)
+    }
+
+    // Exportar: todas las cajas que cumplen los filtros en pantalla (no solo la página visible),
+    // igual que en Recepción de cajas.
+    const exportar = async () => {
+        setExportando(true)
+        setMensaje(null)
+        try {
+            const filtro: DeclaracionEnvioFiltro = { ...filtros, page: 0, size: 200000 }
+            const resp = await WmSApi.post<DeclaracionEnvioninterface[]>('DeclaracionEnvio', filtro)
+            const filas = resp.data.map(f => ({
+                'Caja': f.caja,
+                'Número de caja': f.numeroCaja,
+                'País': f.pais,
+                'Cuenta cliente': f.cuentaCliente,
+                'Cliente': f.nombreCliente,
+                'Dirección': limpiarDireccion(f.calle),
+                'Ciudad': f.ciudad,
+                'Departamento': f.departamento,
+                'Pedido venta': f.pedidoVenta,
+                'Lista empaque': f.listaEmpaque,
+                'Albarán': f.albaran,
+                'Factura': f.factura,
+                'Unidades': Number(f.cantidad ?? 0),
+                'Empacador': f.empacador,
+                'Ubicación': f.ubicacion,
+                'Fecha': fechaHora(f.fecha),
+            }))
+            const wb = XLSX.utils.book_new()
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), 'Declaración')
+            const buffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' })
+            saveAs(new Blob([buffer], { type: 'application/octet-stream' }), `Declaracion Envio cajas ${new Date().toISOString().slice(0, 10)}.xlsx`)
+        } catch (err) {
+            console.log(err)
+            setMensaje({ tipo: 'error', texto: 'No se pudo exportar.' })
+        }
+        setExportando(false)
     }
 
     const limpiar = () => setFiltros(FILTROS_VACIOS)
@@ -233,6 +273,11 @@ const DeclaracionEnvio = () => {
                             ))}
                             <button type="button" className="gen-btn-limpiar" onClick={limpiar} disabled={!hayFiltros}>
                                 Limpiar filtros
+                            </button>
+                            <button type="button" className="gen-btn-outline" onClick={exportar} disabled={exportando || data.length === 0}
+                                title="Descarga todas las cajas que cumplen los filtros">
+                                {exportando ? <Spinner size={15} /> : <IcoDownload />}
+                                <span>{exportando ? 'Exportando…' : 'Exportar'}</span>
                             </button>
                         </div>
 

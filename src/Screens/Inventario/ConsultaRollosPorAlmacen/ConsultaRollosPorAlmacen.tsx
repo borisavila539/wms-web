@@ -225,7 +225,7 @@ export function ConsultaRollosPorAlmacen() {
 
   return (
     <div className="gen-page-root">
-      <div className="gen-container">
+      <div className="gen-container ri-container">
         <HeaderGenerico
           titulo="Inventario de Rollos"
           subtitulo="Consulta por almacén y filtra los resultados en cada columna."

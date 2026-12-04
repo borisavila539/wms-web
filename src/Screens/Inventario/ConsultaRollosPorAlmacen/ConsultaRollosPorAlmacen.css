@@ -3,6 +3,15 @@
    Adapta la tabla original (inv-*) al template (gen-*). Prefijo ri-.
    ============================================================ */
 
+/* ===================== CONTENEDOR ===================== */
+/* Solo esta pantalla: usa todo el ancho disponible (el template limita a 1300px)
+   para que las 12 columnas del grid quepan sin tanto scroll horizontal. */
+.gen-container.ri-container {
+  max-width: none;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
 /* ===================== BARRA DE BÚSQUEDA ===================== */
 .ri-barra {
   display: flex;
@@ -67,8 +76,8 @@
 
   display: block;
   height: auto;
-  max-height: calc(100vh - 290px);
-  min-height: 320px;
+  max-height: calc(100vh - 230px);
+  min-height: 480px;
   overflow: auto;
   background: #ffffff;
   border: 1px solid #e2e8f0;
